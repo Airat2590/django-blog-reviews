@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h1>Книга отзывов</h1>
+
+    <div class="form-box">
+        <h3>Оставить отзыв</h3>
+        <form method="post">
+            {% csrf_token %}
+            <p>Ваше имя: {{ form.fio }}</p>
+            <p>Email: {{ form.email }}</p>
+            <p>Отзыв:<br> {{ form.text }}</p>
+            <button type="submit">Отправить</button>
+        </form>
+        <small>Отзыв появится после проверки модератором.</small>
+    </div>
+
+    <hr>
+
+    <h3>Что пишут люди:</h3>
+    {% for review in reviews %}
+        <div class="card review-card">
+            <strong>{{ review.fio }}</strong> <small>{{ review.created_at }}</small>
+            <p>{{ review.text }}</p>
+        </div>
+    {% empty %}
+        <p>Пока нет проверенных отзывов.</p>
+    {% endfor %}
+{% endblock %}
